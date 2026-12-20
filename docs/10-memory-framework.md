@@ -34,7 +34,17 @@
 - **换到另一个系统，这条还成立吗？** 成立 → 通用层；不成立 → 对应系统层（Windows / Ubuntu）。
 - **换到另一个模型，这条还成立、还有用吗？** 成立 → 留在共享层；只对某个模型或工具链成立 → 模型专属层（DSMEMORY / GPTMEMORY）。
 
-> 公开仓库目前的版本按系统分了三层（通用 / Windows / Ubuntu）；作者正在把它扩展为五层（增加模型专属层），具体以仓库 `README.md` 为准。分层思想是一样的。
+一共五层，**用多少装多少**：
+
+| 层 | 轴 | 什么时候装 |
+|---|---|---|
+| 通用MEMORY | 两条轴都成立 | 必装，所有系统、所有模型都加载 |
+| WindowsMEMORY | 系统轴 | 用到 Windows 才装 |
+| UbuntuMEMORY | 系统轴 | 用到 Ubuntu 才装 |
+| DSMEMORY | 模型轴 | 用到 Claude / DeepSeek 才装 |
+| GPTMEMORY | 模型轴 | 用到 GPT / Codex 才装 |
+
+不用 Ubuntu 就不建 `UbuntuMEMORY`，不用 GPT 就不建 `GPTMEMORY`。
 
 每个会话只自动加载「通用层 + 当前系统层 + 当前模型层」。Claude 不加载 `GPTMEMORY`，Codex 不加载 `DSMEMORY`。
 
@@ -85,15 +95,16 @@
 
 | 路径 | 内容 |
 |---|---|
-| [README.md](https://github.com/icandoall-things/ai-memory-framework#readme) | 总说明、按你的情况选层、**「让 AI 帮你接上」整段部署提示词**、边界 |
+| [README.md](https://github.com/icandoall-things/ai-memory-framework#readme) | 总说明、五层按需部署、按你的情况选层、**「让 AI 帮你接上」整段部署提示词**、边界 |
+| [deploy.py](https://github.com/icandoall-things/ai-memory-framework/blob/main/deploy.py) | 按你选中的系统和模型只铺需要的层，并给当前侧写全局记忆文件（支持 `--dry-run` 先看计划） |
 | [docs/01-问题与动机.md](https://github.com/icandoall-things/ai-memory-framework/blob/main/docs/01-问题与动机.md) | 为什么需要这套框架 |
-| [docs/02 架构说明](https://github.com/icandoall-things/ai-memory-framework/tree/main/docs) | 分层架构（公开仓库当前文件名为 `02-三层架构.md`，后续会更新为五层） |
+| [docs/02-分层架构.md](https://github.com/icandoall-things/ai-memory-framework/blob/main/docs/02-分层架构.md) | 五层架构与两条分层判定尺子 |
 | [docs/03-接任务先路由.md](https://github.com/icandoall-things/ai-memory-framework/blob/main/docs/03-接任务先路由.md) | 路由四步的细则 |
 | [docs/04-索引骨架.md](https://github.com/icandoall-things/ai-memory-framework/blob/main/docs/04-索引骨架.md) | `MEMORY.md` 的 A / B / C 三段、域子目录、一条一主题 |
 | [docs/05-写记忆的规矩.md](https://github.com/icandoall-things/ai-memory-framework/blob/main/docs/05-写记忆的规矩.md) | 一条记忆怎么写、什么该记什么不该记 |
 | [docs/06-接线与坑.md](https://github.com/icandoall-things/ai-memory-framework/blob/main/docs/06-接线与坑.md) | `@引入`、目录联接、盘没挂载时怎么办 |
-| [template/](https://github.com/icandoall-things/ai-memory-framework/tree/main/template) | 可直接复制的空骨架，不含任何真实条目 |
-| [assets/](https://github.com/icandoall-things/ai-memory-framework/tree/main/assets) | 一页看完整套架构的交互式效果图（浏览器直接打开） |
+| [template/](https://github.com/icandoall-things/ai-memory-framework/tree/main/template) | 五个层的空骨架（`通用MEMORY`、`WindowsMEMORY`、`UbuntuMEMORY`、`DSMEMORY`、`GPTMEMORY`）加 `CLAUDE.md.example`、`AGENTS.md.example`，不含任何真实条目 |
+| [assets/分层架构效果图.html](https://github.com/icandoall-things/ai-memory-framework/blob/main/assets/分层架构效果图.html) | 一页看完整套架构的交互式效果图：路由流程、五层各自装什么、判定演练、接线 |
 
 ---
 
@@ -112,8 +123,16 @@
 
 1. 打开仓库 <https://github.com/icandoall-things/ai-memory-framework>，先读 `README.md`。
 2. 想省事：把 README 里「**让 AI 帮你接上**」那段提示词整段复制给 Claude Code，它会先问清你的系统和模型，再只铺你需要的层。
-3. 想自己动手：按 README 的「怎么接上」复制 `template/` 对应层的目录到共享盘（比如 `D:\AI-MEMORY\`），再改全局 `CLAUDE.md` 的引入行。
-4. 装完把框架的 `README` 和 `docs/` 留一份在本地，以后加记忆按 `docs/05-写记忆的规矩.md` 来。
+3. 想自己跑脚本：把仓库下载到本地，在仓库目录运行：
+
+```powershell
+python deploy.py --root D:\AI-MEMORY --os windows --models claude
+```
+
+（`--os` 选 `windows` / `ubuntu` / `windows,ubuntu`；`--models` 选 `claude` / `gpt` / `claude,gpt`；不加参数会交互式提问，`--dry-run` 先看计划。）
+
+4. 不想用脚本：按 README 的「手动」一节，把 `template/` 里**选中层**的目录复制到共享盘（比如 `D:\AI-MEMORY\`），没选中的层不要复制，再改全局 `CLAUDE.md` / `AGENTS.md` 的引入行。
+5. 装完把框架的 `README` 和 `docs/` 留一份在本地，以后加记忆按 `docs/05-写记忆的规矩.md` 来。
 
 > 第一次用建议先在 `D:\AI-MEMORY` 试装，确认能跑通再正式迁移你现有的 `CLAUDE.md` 内容。
 
@@ -130,11 +149,17 @@ D:\AI-MEMORY\
 │   ├── MEMORY.md
 │   └── 本机Windows\
 │       └── python-env-choice.md
-└── UbuntuMEMORY\
-    ├── MEMORY.md
-    └── 装机\
-        └── apt-mirror.md
+├── UbuntuMEMORY\
+│   ├── MEMORY.md
+│   └── 装机\
+│       └── apt-mirror.md
+├── DSMEMORY\
+│   └── MEMORY.md
+└── GPTMEMORY\
+    └── MEMORY.md
 ```
+
+> 上面是为了展示结构把五层都画出来了。实际按需部署：只用 Windows + Claude Code 就只建「通用 + Windows + DSMEMORY」三层，其余目录不建、不引入、不进索引。
 
 `通用MEMORY/MEMORY.md` 的 A 段大概长这样：
 
@@ -143,12 +168,15 @@ D:\AI-MEMORY\
 - [communication-style.md](communication-style.md) — 常驻；沟通用大白话，文件给完整路径
 ```
 
-`CLAUDE.md` 里只有：
+`CLAUDE.md` 里只有（假设是 Windows + Claude Code）：
 
 ```markdown
 @D:\AI-MEMORY\通用MEMORY\MEMORY.md
 @D:\AI-MEMORY\WindowsMEMORY\MEMORY.md
+@D:\AI-MEMORY\DSMEMORY\MEMORY.md
 ```
+
+用 GPT / Codex 的话，写的是 `AGENTS.md`，把第三行换成 `GPTMEMORY` 的索引路径。
 
 Agent 接到任务后，只读索引，按触发条件打开需要的那一两条，不会把所有记忆整本灌进上下文。
 
