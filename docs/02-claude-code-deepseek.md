@@ -284,3 +284,4 @@ Key 填错了，或者前后多了空格。回第 6 步检查 `ANTHROPIC_AUTH_TO
 - 想领学生券 → [05-qianwen-300.md](05-qianwen-300.md)
 - 想装 skills → [06-skills.md](06-skills.md)
 - 想学提示词 → [07-prompting.md](07-prompting.md)
+- 想建长期记忆 → [10-memory-framework.md](10-memory-framework.md)

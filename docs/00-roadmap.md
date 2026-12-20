@@ -55,6 +55,7 @@
 | 说话更省 token、回答更准 | [07-prompting.md](07-prompting.md) |
 | 报错了 | [08-troubleshooting.md](08-troubleshooting.md) |
 | 不会用 GitHub | [09-github-guide.md](09-github-guide.md) |
+| 规矩攒多了 / 双系统 / 同时用多个 Agent | [10-memory-framework.md](10-memory-framework.md) |
 
 ---
 

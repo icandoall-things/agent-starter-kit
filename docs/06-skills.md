@@ -170,3 +170,10 @@ description: 一句话说清楚什么时候用它（Agent 靠这句话决定调�
 ```
 
 放到 `C:\Users\<你的用户名>\.claude\skills\my-skill\SKILL.md`，新开会话就能用 `/my-skill` 调用了。
+
+---
+
+## 和「长期记忆」有什么区别
+
+- **skill**：放「某类事怎么做的流程」，用到时才加载，适合写成操作手册。
+- **长期记忆**：放「长期成立的规矩和事实」，每次会话都会加载索引。最简单的形式是 `CLAUDE.md`；更完整的系统看 [10-memory-framework.md](10-memory-framework.md)。

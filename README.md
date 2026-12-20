@@ -35,6 +35,7 @@
          docs/06  装几个好用的 skills
          docs/07  学高效提示词的写法
          docs/08  遇到报错先看这里
+         docs/10  规矩攒多了、有双系统或多个 Agent → 长期记忆框架
 ```
 
 **懒人路径**：不想自己照着敲命令，就打开 [`deploy-kit/doubao-prompt.md`](deploy-kit/doubao-prompt.md)，把整段提示词发给豆包，让豆包一步一步带你装。
@@ -57,6 +58,7 @@
 | [07-prompting.md](docs/07-prompting.md) | 网上公认高效的提示词用法 + 工科场景模板 |
 | [08-troubleshooting.md](docs/08-troubleshooting.md) | 常见报错和解决办法 |
 | [09-github-guide.md](docs/09-github-guide.md) | GitHub 注册、下载本仓库、提问 |
+| [10-memory-framework.md](docs/10-memory-framework.md) | 长期记忆框架「多系统 · 多模型 AI 记忆架构」导读与目录索引 |
 
 ### deploy-kit/ · 豆包一键部署包
 
